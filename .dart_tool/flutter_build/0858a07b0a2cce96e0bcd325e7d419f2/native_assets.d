@@ -1,0 +1,1 @@
+ F:\\My\ Projects\\neo_learn\\.dart_tool\\flutter_build\\0858a07b0a2cce96e0bcd325e7d419f2\\native_assets.yaml: 
