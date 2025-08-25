@@ -1,11 +1,9 @@
-class QuizModel{
+class QuizModel {
   final int? id;
-  final String subjectId;
+  final int subjectId;
   final String question;
   final List<String> options;
-  final int correctAnswerIndex;
-  final String explanation;
-  final String difficulty;
+  final int correctIndex;
   final DateTime createdAt;
 
   QuizModel({
@@ -13,35 +11,25 @@ class QuizModel{
     required this.subjectId,
     required this.question,
     required this.options,
-    required this.correctAnswerIndex,
-    required this.explanation,
-    required this.difficulty,
+    required this.correctIndex,
     required this.createdAt,
-});
+  });
 
-  Map<String, dynamic> toMap() {
-    return{
-      'id' : id,
-      'subjectId' : subjectId,
-      'question' : question,
-      'options' : options,
-      'correctAnswerIndex' : correctAnswerIndex,
-      'explanation' : explanation,
-      'difficulty' : difficulty,
-      'createdAt' : createdAt,
-    };
-  }
+  Map<String, dynamic> toMap() => {
+    'id': id,
+    'subject_id': subjectId,
+    'question': question,
+    'options': options,
+    'correct_index': correctIndex,
+    'created_at': createdAt.millisecondsSinceEpoch,
+  };
 
-  factory QuizModel.fromMap(Map<String, dynamic> map) {
-    return QuizModel(
-      id : map['id']?.toInt(),
-      subjectId: map['subjectId'] ?? '',
-      options: map['options']?.split('|||') ?? [],
-      question: map['question'] ?? '',
-      correctAnswerIndex: map['correctAnswerIndex'] ?? '',
-      explanation: map['explanation'] ?? '',
-      difficulty: map['difficulty'] ?? '',
-      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt']),
-    );
-  }
+  factory QuizModel.fromMap(Map<String, dynamic> m) => QuizModel(
+    id: m['id'] as int?,
+    subjectId: m['subject_id'] as int,
+    question: m['question'] as String,
+    options: (m['options'] as List).map((e) => e.toString()).toList(),
+    correctIndex: m['correct_index'] as int,
+    createdAt: DateTime.fromMillisecondsSinceEpoch(m['created_at'] as int),
+  );
 }
